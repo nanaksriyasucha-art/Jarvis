@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS ULTRA</title>
+<style>
+body {
+  margin: 0;
+  background: #07111f;
+  color: #00eaff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px;
+}
+h1 { margin-top: 40px; }
+#chat {
+  background: #101f32;
+  border-radius: 15px;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 500px;
+  min-height: 180px;
+  color: white;
+  text-align: left;
+}
+input {
+  padding: 13px;
+  width: 65%;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 13px;
+  background: #00d9ff;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  margin: 5px;
+}
+</style>
+</head>
+<body>
+
+<h1>JARVIS ULTRA</h1>
+<p>Personal AI Assistant</p>
+
+<div id="chat">JARVIS: Hello! I am ready.</div>
+
+<input id="message" placeholder="Ask JARVIS something">
+<button onclick="sendMessage()">SEND</button>
+<button onclick="speak()">VOICE</button>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("message");
+  let chat = document.getElementById("chat");
+  let msg = input.value.trim();
+
+  if (!msg) return;
+
+  chat.innerHTML += "<p>You: " +
+    msg.replace(/</g,"&lt;") + "</p>";
+  chat.innerHTML +=
+    "<p>JARVIS: Your command is received.</p>";
+  input.value = "";
+}
+
+function speak() {
+  if (!("webkitSpeechRecognition" in window)) {
+    alert("Voice recognition is not supported.");
+    return;
+  }
+
+  let recognition = new webkitSpeechRecognition();
+  recognition.lang = "en-IN";
+  recognition.onresult = function(event) {
+    document.getElementById("message").value =
+      event.results[0][0].transcript;
+    sendMessage();
+  };
+  recognition.start();
+}
+</script>
+
+</body>
+</html>
